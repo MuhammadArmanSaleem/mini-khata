@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+
+    <header class="mb-6">
+      <h1 data-text="header.title" class="text-2xl font-semibold tracking-tight"></h1>
+      <p data-text="header.subtitle" class="mt-1 text-sm text-slate-500"></p>
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-3">
+
+      <form id="customer-form" class="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200" novalidate>
+        <h2 data-text="customerForm.heading" class="text-base font-semibold"></h2>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="customerForm.nameLabel" for="customer-name" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="customer-name" name="name" type="text" autocomplete="off" data-placeholder="customerForm.namePlaceholder"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="customerForm.phoneLabel" for="customer-phone" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="customer-phone" name="phone" type="text" inputmode="tel" autocomplete="off" data-placeholder="customerForm.phonePlaceholder"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+          <span data-text="customerForm.phoneHint" class="text-xs text-slate-400"></span>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="customerForm.limitLabel" for="customer-limit" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="customer-limit" name="limit" type="text" inputmode="numeric" autocomplete="off" data-placeholder="customerForm.limitPlaceholder"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+        </div>
+
+        <button type="submit" data-text="customerForm.submit"
+                class="rounded-lg bg-slate-800 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700"></button>
+
+        <p id="customer-message" class="min-h-[1.25rem] text-sm" role="status" aria-live="polite"></p>
+      </form>
+
+      <form id="udhaar-form" class="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200" novalidate>
+        <h2 data-text="udhaarForm.heading" class="text-base font-semibold"></h2>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="udhaarForm.phoneLabel" for="udhaar-phone" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="udhaar-phone" name="phone" type="text" inputmode="tel" autocomplete="off" data-placeholder="udhaarForm.phonePlaceholder"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="udhaarForm.amountLabel" for="udhaar-amount" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="udhaar-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" data-placeholder="udhaarForm.amountPlaceholder"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="udhaarForm.dateLabel" for="udhaar-date" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="udhaar-date" name="date" type="date"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+        </div>
+
+        <button type="submit" data-text="udhaarForm.submit"
+                class="rounded-lg bg-slate-800 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700"></button>
+
+        <p id="udhaar-message" class="min-h-[1.25rem] text-sm" role="status" aria-live="polite"></p>
+      </form>
+
+      <form id="payment-form" class="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200" novalidate>
+        <h2 data-text="paymentForm.heading" class="text-base font-semibold"></h2>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="paymentForm.phoneLabel" for="payment-phone" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="payment-phone" name="phone" type="text" inputmode="tel" autocomplete="off" data-placeholder="paymentForm.phonePlaceholder"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="paymentForm.amountLabel" for="payment-amount" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="payment-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" data-placeholder="paymentForm.amountPlaceholder"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label data-text="paymentForm.dateLabel" for="payment-date" class="text-xs font-medium uppercase tracking-wide text-slate-500"></label>
+          <input id="payment-date" name="date" type="date"
+                 class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+        </div>
+
+        <button type="submit" data-text="paymentForm.submit"
+                class="rounded-lg bg-slate-800 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700"></button>
+
+        <p id="payment-message" class="min-h-[1.25rem] text-sm" role="status" aria-live="polite"></p>
+      </form>
+
+    </section>
+
+    <section class="mt-4 rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <h2 data-text="list.heading" class="mb-3 text-base font-semibold"></h2>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+            <tr>
+              <th scope="col" data-text="list.name" class="py-2 pr-3 font-medium"></th>
+              <th scope="col" data-text="list.phone" class="py-2 pr-3 font-medium"></th>
+              <th scope="col" data-text="list.limit" class="py-2 pr-3 text-right font-medium"></th>
+              <th scope="col" data-text="list.balance" class="py-2 text-right font-medium"></th>
+            </tr>
+          </thead>
+          <tbody id="customer-rows"></tbody>
+        </table>
+      </div>
+
+      <p id="list-empty" data-text="list.empty" class="py-4 text-sm text-slate-500"></p>
+    </section>
+
+    <section class="mt-4 rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <h2 class="mb-3 text-base font-semibold">
+        <span data-text="history.heading"></span>
+        <span id="history-customer" class="font-normal text-slate-500"></span>
+      </h2>
+
+      <div id="history-body"></div>
+      <p id="history-empty" data-text="history.empty" class="py-4 text-sm text-slate-500"></p>
+    </section>
+
+  </main>
+
+  <script src="content.js"></script>
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
