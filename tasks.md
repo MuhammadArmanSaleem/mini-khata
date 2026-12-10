@@ -68,7 +68,14 @@ Check: tests.html shows **10 of 10**. In the console, `removeCustomer("0000-0")`
 - content.js: the Delete button text and a success message for a delete.
 - ui.js: add the list slot to `MESSAGE_SLOTS`, draw a Delete button on every row, make a click on it delete the row instead of opening the history, and clear `selectedPhone` plus the history panel when the open customer is deleted. Save and re-render after a delete.
 
-Check: delete a settled customer: the row goes, a confirmation appears under the list, and a refresh keeps it gone. Delete a customer with a balance: refused under the list, the row stays, the balance is unchanged. Deleting the open customer closes the history panel. tests.html is still 10 of 10.
+Check: delete a settled customer: the row goes, a confirmation appears under the list, and a refresh keeps it gone. Delete a customer with a balance: refused under the list, the row stays, the balance is unchanged. Deleting the open customer closes the history panel. tests.html is still 10 of 10. (Task 11 hides the button on rows with a balance; the refusal in the code stays as a safety net.)
+
+## Task 11 (R8, R8a, R6a) — files: index.html, content.js, ui.js
+- index.html: a delete confirmation dialog, hidden until it is used: heading, one line for the customer, a Cancel button and a Delete button. `role="dialog"` and `aria-modal="true"`.
+- content.js: the dialog strings only (heading, warning, Cancel, Delete).
+- ui.js: draw the Delete button only when the balance is 0, with an empty action cell on every other row. A Delete click opens the dialog and remembers the phone; Cancel or Escape closes it and changes nothing; Delete calls `deleteCustomer`, which saves, closes the dialog and redraws. Keep the refusal branch in `deleteCustomer` as a safety net, because T10 calls logic.js directly.
+
+Check: a settled row shows Delete, a row with a balance does not. Delete asks first. Cancel leaves the row, shows no message, and the same for Escape. Confirming removes the row, shows "Customer deleted." under the list, and a refresh keeps it gone. Pay a balance down to 0 and the button appears on that row. Deleting the open customer closes the history panel. tests.html is still 10 of 10.
 
 ---
 
@@ -86,7 +93,8 @@ Check: delete a settled customer: the row goes, a confirmation appears under the
 | R3b | 1, 8 |
 | R5 | 4 |
 | R6 | 3, 4, 7 |
-| R6a | 1, 6, 7, 10 |
+| R6a | 1, 6, 7, 10, 11 |
 | R7 | 6, 7 |
 | R7a, R7b | 5 |
-| R8 | 9, 10 |
+| R8 | 9, 10, 11 |
+| R8a | 11 |

@@ -9,7 +9,7 @@ A shopkeeper in Karachi writes udhaar in a paper khata and makes mistakes. This 
 - Receive a payment
 - Show every customer with their balance
 - Open one customer and see their entries (each udhaar and payment with its date and amount)
-- Delete a customer whose balance is 0
+- Delete a customer whose balance is 0, after asking first
 
 ## Rules
 - R1: A customer needs a name, a phone number and an udhaar limit (whole rupees, above 0). Two customers cannot have the same phone number.
@@ -36,6 +36,7 @@ A shopkeeper in Karachi writes udhaar in a paper khata and makes mistakes. This 
   `{ version: 1, customers: [ { name, phone, limit, entries: [ { type: "udhaar" | "payment", amount, date } ] } ] }`
 - R7b: On the first open nothing is saved yet, so the list is empty. On every normal open the saved customers and entries are loaded and shown (that is R7). Only if the saved data is damaged or from another version is it thrown away and the app starts empty, so it never crashes and never shows a technical error to the shopkeeper.
 - R8: A customer can be deleted only when their balance is 0. A customer with a balance above 0 cannot be deleted. Deleting removes the customer and every entry they have, for good.
+- R8a: The Delete button appears only on a row whose balance is 0. Clicking it opens a confirmation dialog that names the customer and says the deletion cannot be undone. The dialog has a Cancel button and a Delete button. Nothing is removed until Delete is confirmed. Cancel, or the Escape key, closes the dialog, removes nothing and shows no message. After a confirmed delete the dialog closes, the list and the history redraw, and the list message slot shows the confirmation. The refusal inside logic.js (R8) stays, because tests.js calls it directly (T10).
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -50,8 +51,10 @@ A shopkeeper in Karachi writes udhaar in a paper khata and makes mistakes. This 
 - The same phone typed in another way is still a duplicate (R1a).
 - Two entries on the same date: both kept, in the order they were added.
 - Saved data is damaged or from another version: start empty (R7b).
-- Delete a customer with a balance above 0: refused, nothing is removed (R8).
-- Delete a customer whose balance is 0: the customer and all their entries go.
+- A customer with a balance above 0 has no Delete button at all. If logic.js is asked directly it still refuses, and nothing is removed (R8, T10).
+- Delete a customer whose balance is 0: the dialog asks first, then the customer and all their entries go.
+- Cancel or Escape in the delete dialog: nothing is removed, no message appears, the list is unchanged.
+- A payment brings the balance to 0: that row shows the Delete button as soon as the list redraws.
 - The customer whose history is open gets deleted: the history panel closes and the list updates.
 - Refresh while typing: typed values are lost, saved data is not.
 
@@ -70,3 +73,4 @@ A shopkeeper in Karachi writes udhaar in a paper khata and makes mistakes. This 
 - Version 1.3 (2026-12-09): plan review fixes. R1a now says every lookup compares digits only. R1c says the page filters typing and refuses a wrong digit count on submit. R2b cleans the limit like an amount. R3b sets the history panel behaviour and the same-date order. R6a gives each form its own message slot.
 - Version 1.4 (2026-12-09): removed the leading + from the phone (R1a). +92 numbers are 12 digits, so allowing + but demanding exactly 11 digits could never be submitted.
 - Version 2 (2026-12-10): client change. R8 added: a customer with balance 0 can be deleted, a customer with a balance cannot. New tests T9 and T10. The customer list gets its own message slot (R6a).
+- Version 2.1 (2026-12-10): client follow-up. R8a added: the Delete button shows only on settled rows, and a confirmation dialog comes before the delete. The docs now talk about the app only, with no grading wording.
