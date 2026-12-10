@@ -70,7 +70,7 @@ Check: tests.html shows **10 of 10**. In the console, `removeCustomer("0000-0")`
 
 Check: delete a settled customer: the row goes, a confirmation appears under the list, and a refresh keeps it gone. Delete a customer with a balance: refused under the list, the row stays, the balance is unchanged. Deleting the open customer closes the history panel. tests.html is still 10 of 10. (Task 11 hides the button on rows with a balance; the refusal in the code stays as a safety net.)
 
-## Task 11 (R8, R8a, R6a) — files: index.html, content.js, ui.js
+## Task 11 (R8, R8a, R6a) — files: index.html, content.js, ui.js — DONE
 - index.html: a delete confirmation dialog, hidden until it is used: heading, one line for the customer, a Cancel button and a Delete button. `role="dialog"` and `aria-modal="true"`.
 - content.js: the dialog strings only (heading, warning, Cancel, Delete).
 - ui.js: draw the Delete button only when the balance is 0, with an empty action cell on every other row. A Delete click opens the dialog and remembers the phone; Cancel or Escape closes it and changes nothing; Delete calls `deleteCustomer`, which saves, closes the dialog and redraws. Keep the refusal branch in `deleteCustomer` as a safety net, because T10 calls logic.js directly.

@@ -1,5 +1,5 @@
 // ui.js: the page.
-// All eight tasks are complete: load/save, customer list, udhaar, payment, history.
+// All eleven tasks are complete: load/save, customer list, udhaar, payment, history, delete with confirmation.
 
 const STORAGE_KEY = "mini-khata-v1";
 
@@ -16,6 +16,7 @@ const NUMBER_CELL_CLASS = "border-b border-slate-100 py-2 text-right";
 
 let khata = createKhata();
 let selectedPhone = null;
+let pendingDeletePhone = null;
 
 function textAt(key) {
   return key.split(".").reduce(function (node, part) {
@@ -119,15 +120,17 @@ function appendCell(row, text, className) {
   row.appendChild(cell);
 }
 
-// R8: the Delete button lives on every row; the rule itself refuses a balance above 0.
-function buildDeleteCell(phone) {
+// R8a: only a settled row gets a Delete button; every other row keeps the cell empty.
+function buildActionCell(customer) {
   const cell = document.createElement("td");
   cell.className = "border-b border-slate-100 py-2 text-right";
+
+  if (khata.getBalance(customer.phone) !== 0) return cell;
 
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.action = "delete";
-  button.dataset.phone = phone;
+  button.dataset.phone = customer.phone;
   button.className = "rounded-md px-2 py-1 text-xs font-medium text-red-600 hover:bg-red-50";
   button.textContent = CONTENT.list.delete;
 
@@ -157,7 +160,7 @@ function renderCustomers() {
     appendCell(row, customer.phone, CELL_CLASS);
     appendCell(row, formatMoney(customer.limit), NUMBER_CELL_CLASS);
     appendCell(row, formatMoney(khata.getBalance(customer.phone)), NUMBER_CELL_CLASS);
-    row.appendChild(buildDeleteCell(customer.phone));
+    row.appendChild(buildActionCell(customer));
     rows.appendChild(row);
   });
 
@@ -243,6 +246,8 @@ function findCustomerData(phone) {
 // R8, R6a, R7: a refused delete says why in the list slot; a good delete saves and redraws.
 function deleteCustomer(phone) {
   const result = khata.removeCustomer(phone);
+  closeDeleteDialog();
+
   if (!result.ok) {
     showMessage("list", result.error, true);
     return;
@@ -260,6 +265,49 @@ function deleteCustomer(phone) {
   showMessage("list", CONTENT.list.deleted, false);
 }
 
+// R8a: the dialog names the customer and asks before anything is removed.
+function openDeleteDialog(phone) {
+  const customer = findCustomerData(phone);
+  const dialog = document.getElementById("delete-dialog");
+  if (!customer || !dialog) return;
+
+  pendingDeletePhone = customer.phone;
+
+  const nameSlot = document.getElementById("delete-dialog-customer");
+  if (nameSlot) nameSlot.textContent = customer.name + " - " + customer.phone;
+
+  dialog.hidden = false;
+
+  const cancel = document.getElementById("delete-cancel");
+  if (cancel && cancel.focus) cancel.focus();
+}
+
+function closeDeleteDialog() {
+  const dialog = document.getElementById("delete-dialog");
+  if (dialog) dialog.hidden = true;
+  pendingDeletePhone = null;
+}
+
+// R8a, R6a: Cancel and Escape remove nothing; Delete is the only way through.
+function wireDeleteDialog() {
+  const dialog = document.getElementById("delete-dialog");
+  if (!dialog) return;
+
+  const cancel = document.getElementById("delete-cancel");
+  if (cancel) cancel.addEventListener("click", closeDeleteDialog);
+
+  const confirm = document.getElementById("delete-confirm");
+  if (confirm) {
+    confirm.addEventListener("click", function () {
+      if (pendingDeletePhone) deleteCustomer(pendingDeletePhone);
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && pendingDeletePhone) closeDeleteDialog();
+  });
+}
+
 // R3b: clicking a row opens that customer; the panel keeps the open customer after an add.
 function wireCustomerList() {
   const rows = document.getElementById("customer-rows");
@@ -273,7 +321,7 @@ function wireCustomerList() {
     if (!row || !row.dataset || !row.dataset.phone) return;
 
     if (target.closest("[data-action='delete']")) {
-      deleteCustomer(row.dataset.phone);
+      openDeleteDialog(row.dataset.phone);
       return;
     }
 
@@ -381,6 +429,7 @@ function start() {
   wireUdhaarForm();
   wirePaymentForm();
   wireCustomerList();
+  wireDeleteDialog();
 
   const udhaarForm = document.getElementById("udhaar-form");
   const paymentForm = document.getElementById("payment-form");

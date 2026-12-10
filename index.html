@@ -134,6 +134,23 @@
 
   </main>
 
+  <!-- R8a: hidden until a Delete button is pressed. No display utility on it, so the hidden attribute works. -->
+  <div id="delete-dialog" hidden class="fixed inset-0 z-20 bg-slate-900/40 p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title"
+         class="mx-auto mt-24 w-full max-w-sm rounded-xl bg-white p-4 shadow-lg">
+      <h2 id="delete-dialog-title" data-text="deleteDialog.heading" class="text-base font-semibold"></h2>
+      <p id="delete-dialog-customer" class="mt-2 text-sm font-medium text-slate-700"></p>
+      <p data-text="deleteDialog.warning" class="mt-1 text-sm text-slate-500"></p>
+
+      <div class="mt-4 flex justify-end gap-2">
+        <button type="button" id="delete-cancel" data-text="deleteDialog.cancel"
+                class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"></button>
+        <button type="button" id="delete-confirm" data-text="deleteDialog.confirm"
+                class="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700"></button>
+      </div>
+    </div>
+  </div>
+
   <script src="content.js"></script>
   <script src="logic.js"></script>
   <script src="ui.js"></script>

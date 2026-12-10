@@ -70,6 +70,13 @@ const CONTENT = {
     payment: "Payment",
   },
 
+  deleteDialog: {
+    heading: "Delete customer?",
+    warning: "This removes the customer and all their entries. It cannot be undone.",
+    cancel: "Cancel",
+    confirm: "Delete",
+  },
+
   messages: {
     phoneError: "Phone must be exactly 11 digits.",
     saveFailed: "Could not save in this browser. A refresh would lose this change.",
