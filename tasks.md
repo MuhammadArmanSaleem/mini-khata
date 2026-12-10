@@ -54,7 +54,24 @@ Check: two entries on different dates show newest first; two on the same date ke
 
 ---
 
-After Task 8: open tests.html one last time (8 of 8), take the screenshot for the answer sheet, then Step 5 (client change, R8, T9 and T10) starts as a new set of tasks.
+## Task 9 (R8, R4a) — files: logic.js, tests.js
+Add `removeCustomer(phone)` to logic.js: find by `normalizePhone`, refuse an unknown phone, refuse a balance that is not 0, otherwise remove the customer and every entry they have.
+
+Then add T9 and T10 at the bottom of tests.js. Do not touch T1 to T8.
+- T9 (R8): a customer with balance 0 can be deleted.
+- T10 (R8): a customer with a balance is refused, and the balance stays the same.
+
+Check: tests.html shows **10 of 10**. In the console, `removeCustomer("0000-0")` is refused with "No customer with this phone number.", and deleting the same settled customer twice refuses the second time.
+
+## Task 10 (R6a, R8) — files: index.html, content.js, ui.js
+- index.html: a fourth message slot, `<p id="list-message">`, under the list heading.
+- content.js: the Delete button text and a success message for a delete.
+- ui.js: add the list slot to `MESSAGE_SLOTS`, draw a Delete button on every row, make a click on it delete the row instead of opening the history, and clear `selectedPhone` plus the history panel when the open customer is deleted. Save and re-render after a delete.
+
+Check: delete a settled customer: the row goes, a confirmation appears under the list, and a refresh keeps it gone. Delete a customer with a balance: refused under the list, the row stays, the balance is unchanged. Deleting the open customer closes the history panel. tests.html is still 10 of 10.
+
+---
+
 
 ## Rule coverage
 
@@ -69,6 +86,7 @@ After Task 8: open tests.html one last time (8 of 8), take the screenshot for th
 | R3b | 1, 8 |
 | R5 | 4 |
 | R6 | 3, 4, 7 |
-| R6a | 1, 6, 7 |
+| R6a | 1, 6, 7, 10 |
 | R7 | 6, 7 |
 | R7a, R7b | 5 |
+| R8 | 9, 10 |

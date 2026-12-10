@@ -6,7 +6,7 @@
 | File | Job |
 |---|---|
 | index.html | The page. Tailwind CDN link, then three script tags in order: content.js, logic.js, ui.js. Holds three forms (customer, udhaar, payment), **three form message slots plus one under the customer list**, the customer list, one history panel. No text written by hand, only keys into content.js. The `<title>` is set from content.js too. |
-| content.js | One object with the static text: headings, labels, buttons, column titles, placeholders, success messages, "No customers yet.", "No entries yet.". It does **not** hold error text: errors are printed exactly as logic.js returns them (AGENTS.md line 28). |
+| content.js | One object with the static text: headings, labels, buttons (including Delete), column titles, placeholders, success messages, "No customers yet.", "No entries yet.". It does **not** hold error text: errors are printed exactly as logic.js returns them (AGENTS.md line 28). |
 | logic.js | The rules only. No page, no localStorage, no content.js. Returns `{ ok: true }` or `{ ok: false, error: "plain English" }`. Holds the phone, money and date checks so they can be tested. |
 | ui.js | Reads the forms, calls logic.js, draws the list and the history, writes messages into the right slot, and saves/loads localStorage under the key `mini-khata-v1`. Enforces the 11-digit phone (R1c) and fills today's date. |
 | test-tool.js, tests.html, tests.js | Given files. Not touched. T1 to T8 stay green; T9 and T10 are added at the bottom after the client change. |
@@ -38,6 +38,7 @@ One localStorage key, `mini-khata-v1` (R7a). Nothing else is stored:
 - `limit` and `amount` are saved as numbers, never strings (R2a, R2b).
 - On load: `JSON.parse` inside try/catch. Missing, broken, or `version !== 1` means start empty (R7b). No alert, no crash.
 - On every accepted action: `save()` writes `getData()` back to the key.
+- Deleting a customer (R8) removes that customer object and every entry inside it; nothing else in the store changes.
 - The open customer for the history panel is kept in memory only (`selectedPhone`), so a refresh closes the panel (decision: stay open after an add, reset on refresh).
 
 ## Functions
@@ -53,19 +54,20 @@ One localStorage key, `mini-khata-v1` (R7a). Nothing else is stored:
 | `addUdhaar(phone, amount, date)` | R1a, R2a, R3a, R3e, R4, R4a | Finds the customer by `normalizePhone`. `toWholeRupees(amount)` must not be null. `isRealDate(date)` must pass. Refuses when `getBalance(phone) + amount > limit`, then pushes `{ type: "udhaar", amount, date }`. |
 | `addPayment(phone, amount, date)` | R2a, R3a, R3e, R4a, R5 | Same three checks, then refuses `amount > getBalance(phone)`, otherwise pushes `{ type: "payment", amount, date }`. |
 | `getBalance(phone)` | R3, R4b | Adds udhaar, subtracts payments, returns a number. Unknown phone returns 0. |
+| `removeCustomer(phone)` | R8, R4a | Finds by `normalizePhone`. Refuses an unknown phone. Refuses when the balance is not 0. Otherwise removes the customer and all their entries, for good. |
 | `getData()` | R7a | Returns a deep copy of `{ version: 1, customers: [...] }`, ready for `JSON.stringify`, so nothing outside can mutate the internals. |
 | `formatMoney(n)` (ui.js) | R3c | `0` becomes `"Rs 0"`, `1500` becomes `"Rs 1,500"`. The `Rs` prefix comes from content.js. |
-| `render()` (ui.js) | R3b, R3c, R3d | Rebuilds the list (name, phone, limit, balance) sorted by name with `localeCompare`, then by phone when names match. Uses `textContent`, never `innerHTML`, for saved values. Draws the history of `selectedPhone` with entries sorted by date newest first and, on the same date, in the order they were added. Shows "No customers yet." / "No entries yet.". |
-| `showMessage(formId, text, isError)` (ui.js) | R6a | Clears all three slots, then writes into the slot belonging to the form that was used. Errors come from `result.error` exactly as returned. Success text comes from content.js and the form is cleared. |
+| `render()` (ui.js) | R3b, R3c, R3d | Rebuilds the list (name, phone, limit, balance, Delete button) sorted by name with `localeCompare`, then by phone when names match. Uses `textContent`, never `innerHTML`, for saved values. Draws the history of `selectedPhone` with entries sorted by date newest first and, on the same date, in the order they were added. Shows "No customers yet." / "No entries yet.". |
+| `showMessage(formId, text, isError)` (ui.js) | R6a | Clears all four slots (three forms and the list), then writes into the slot belonging to the form that was used. Errors come from `result.error` exactly as returned. Success text comes from content.js and the form is cleared. |
 | `save()` / `load()` (ui.js) | R7a, R7b | `save()` writes `getData()`; `load()` parses with try/catch and hands the result to `createKhata`. |
 | `selectedPhone` (ui.js) | R3b | The open customer. Kept after an accepted add, cleared on refresh, set by clicking a customer. |
 
-Every rule from R1 to R7b appears in this table at least once.
+Every rule from R1 to R8 appears in this table at least once.
 
 ## How we will test
 - Open `tests.html` in the browser. The result must be **8 of 8 tests passed** before any UI work. No build, no server, no install.
 - After the UI is wired, re-open `tests.html` after every task, so a UI change can never break logic.
 - Manual checks are listed task by task in tasks.md, with the rule number and what to look at.
 - Refresh the page after each manual step to prove R7 (data survives).
-- After the client change: add T9 and T10 at the bottom of tests.js, then the page must show **10 of 10**.
+- After the client change: T9 and T10 are added at the bottom of tests.js, then the page must show **10 of 10**.
 - Final check for the answer sheet: one screenshot of tests.html all green, plus the GitHub and Vercel links.
