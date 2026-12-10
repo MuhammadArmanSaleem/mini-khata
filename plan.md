@@ -5,7 +5,7 @@
 
 | File | Job |
 |---|---|
-| index.html | The page. Tailwind CDN link, then three script tags in order: content.js, logic.js, ui.js. Holds three forms (customer, udhaar, payment), **three message slots (one under each form)**, the customer list, one history panel. No text written by hand, only keys into content.js. The `<title>` is set from content.js too. |
+| index.html | The page. Tailwind CDN link, then three script tags in order: content.js, logic.js, ui.js. Holds three forms (customer, udhaar, payment), **three form message slots plus one under the customer list**, the customer list, one history panel. No text written by hand, only keys into content.js. The `<title>` is set from content.js too. |
 | content.js | One object with the static text: headings, labels, buttons, column titles, placeholders, success messages, "No customers yet.", "No entries yet.". It does **not** hold error text: errors are printed exactly as logic.js returns them (AGENTS.md line 28). |
 | logic.js | The rules only. No page, no localStorage, no content.js. Returns `{ ok: true }` or `{ ok: false, error: "plain English" }`. Holds the phone, money and date checks so they can be tested. |
 | ui.js | Reads the forms, calls logic.js, draws the list and the history, writes messages into the right slot, and saves/loads localStorage under the key `mini-khata-v1`. Enforces the 11-digit phone (R1c) and fills today's date. |
