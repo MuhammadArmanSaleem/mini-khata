@@ -7,6 +7,7 @@ const MESSAGE_SLOTS = {
   customer: "customer-message",
   udhaar: "udhaar-message",
   payment: "payment-message",
+  list: "list-message",
 };
 
 const MESSAGE_BASE_CLASS = "min-h-[1.25rem] text-sm";
@@ -118,6 +119,22 @@ function appendCell(row, text, className) {
   row.appendChild(cell);
 }
 
+// R8: the Delete button lives on every row; the rule itself refuses a balance above 0.
+function buildDeleteCell(phone) {
+  const cell = document.createElement("td");
+  cell.className = "border-b border-slate-100 py-2 text-right";
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.action = "delete";
+  button.dataset.phone = phone;
+  button.className = "rounded-md px-2 py-1 text-xs font-medium text-red-600 hover:bg-red-50";
+  button.textContent = CONTENT.list.delete;
+
+  cell.appendChild(button);
+  return cell;
+}
+
 // R3c, R3d: name, phone, limit, balance, sorted A to Z.
 function renderCustomers() {
   const rows = document.getElementById("customer-rows");
@@ -140,6 +157,7 @@ function renderCustomers() {
     appendCell(row, customer.phone, CELL_CLASS);
     appendCell(row, formatMoney(customer.limit), NUMBER_CELL_CLASS);
     appendCell(row, formatMoney(khata.getBalance(customer.phone)), NUMBER_CELL_CLASS);
+    row.appendChild(buildDeleteCell(customer.phone));
     rows.appendChild(row);
   });
 
@@ -222,6 +240,26 @@ function findCustomerData(phone) {
   }) || null;
 }
 
+// R8, R6a, R7: a refused delete says why in the list slot; a good delete saves and redraws.
+function deleteCustomer(phone) {
+  const result = khata.removeCustomer(phone);
+  if (!result.ok) {
+    showMessage("list", result.error, true);
+    return;
+  }
+
+  if (!save()) {
+    showMessage("list", CONTENT.messages.saveFailed, true);
+    return;
+  }
+
+  if (selectedPhone === phone) selectedPhone = null;
+
+  renderCustomers();
+  renderHistory();
+  showMessage("list", CONTENT.list.deleted, false);
+}
+
 // R3b: clicking a row opens that customer; the panel keeps the open customer after an add.
 function wireCustomerList() {
   const rows = document.getElementById("customer-rows");
@@ -229,8 +267,15 @@ function wireCustomerList() {
 
   rows.addEventListener("click", function (event) {
     const target = event.target;
-    const row = target && target.closest ? target.closest("tr") : null;
+    if (!target || !target.closest) return;
+
+    const row = target.closest("tr");
     if (!row || !row.dataset || !row.dataset.phone) return;
+
+    if (target.closest("[data-action='delete']")) {
+      deleteCustomer(row.dataset.phone);
+      return;
+    }
 
     selectedPhone = row.dataset.phone;
     renderCustomers();

@@ -63,7 +63,7 @@ Then add T9 and T10 at the bottom of tests.js. Do not touch T1 to T8.
 
 Check: tests.html shows **10 of 10**. In the console, `removeCustomer("0000-0")` is refused with "No customer with this phone number.", and deleting the same settled customer twice refuses the second time.
 
-## Task 10 (R6a, R8) — files: index.html, content.js, ui.js
+## Task 10 (R6a, R8) — files: index.html, content.js, ui.js — DONE
 - index.html: a fourth message slot, `<p id="list-message">`, under the list heading.
 - content.js: the Delete button text and a success message for a delete.
 - ui.js: add the list slot to `MESSAGE_SLOTS`, draw a Delete button on every row, make a click on it delete the row instead of opening the history, and clear `selectedPhone` plus the history panel when the open customer is deleted. Save and re-render after a delete.

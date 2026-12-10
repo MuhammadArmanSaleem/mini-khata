@@ -55,6 +55,8 @@ const CONTENT = {
     limit: "Limit",
     balance: "Balance",
     empty: "No customers yet.",
+    delete: "Delete",
+    deleted: "Customer deleted.",
   },
 
   history: {
