@@ -54,7 +54,7 @@ Check: two entries on different dates show newest first; two on the same date ke
 
 ---
 
-## Task 9 (R8, R4a) — files: logic.js, tests.js
+## Task 9 (R8, R4a) — files: logic.js, tests.js — DONE
 Add `removeCustomer(phone)` to logic.js: find by `normalizePhone`, refuse an unknown phone, refuse a balance that is not 0, otherwise remove the customer and every entry they have.
 
 Then add T9 and T10 at the bottom of tests.js. Do not touch T1 to T8.
