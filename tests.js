@@ -27,5 +27,18 @@ test("T8 (R3) Two customers have separate balances", () => {
   equal(k.getBalance("0300-1"), 700, "Ahmed"); equal(k.getBalance("0300-2"), 200, "Sara");
 });
 
-// MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+// MY TESTS (written after the client change)
+
+test("T9 (R8) A customer with balance 0 can be deleted", () => {
+  const k = shop();
+  accepted(k.removeCustomer("0300-1"), "Delete settled customer");
+  equal(k.getData().customers.length, 0, "Customers left");
+  accepted(k.addCustomer({ name: "Sara", phone: "0300-1", limit: 3000 }), "Re-add the same phone");
+});
+
+test("T10 (R8) A customer with a balance cannot be deleted", () => {
+  const k = shop();
+  k.addUdhaar("0300-1", 500, "2026-12-01");
+  refused(k.removeCustomer("0300-1"), "Delete customer with balance");
+  equal(k.getBalance("0300-1"), 500, "Balance after refusal");
+});

@@ -194,6 +194,19 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  // R8, R4a
+  function removeCustomer(phone) {
+    const customer = findCustomer(phone);
+    if (!customer) return { ok: false, error: "No customer with this phone number." };
+
+    if (getBalance(customer.phone) !== 0) {
+      return { ok: false, error: "A customer with a balance above 0 cannot be deleted." };
+    }
+
+    customers.splice(customers.indexOf(customer), 1);
+    return { ok: true };
+  }
+
   // R7a: a deep copy, so nothing outside can change the saved data by reference.
   function getData() {
     return { version: 1, customers: customers.map(copyCustomer) };
@@ -204,6 +217,7 @@ function createKhata(savedData) {
     addUdhaar: addUdhaar,
     addPayment: addPayment,
     getBalance: getBalance,
+    removeCustomer: removeCustomer,
     getData: getData
   };
 }

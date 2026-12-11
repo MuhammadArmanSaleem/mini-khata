@@ -102,6 +102,7 @@
 
     <section class="mt-4 rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
       <h2 data-text="list.heading" class="mb-3 text-base font-semibold"></h2>
+      <p id="list-message" class="min-h-[1.25rem] text-sm" role="status" aria-live="polite"></p>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
@@ -111,6 +112,7 @@
               <th scope="col" data-text="list.phone" class="py-2 pr-3 font-medium"></th>
               <th scope="col" data-text="list.limit" class="py-2 pr-3 text-right font-medium"></th>
               <th scope="col" data-text="list.balance" class="py-2 text-right font-medium"></th>
+              <th scope="col" class="py-2 text-right font-medium"></th>
             </tr>
           </thead>
           <tbody id="customer-rows"></tbody>
@@ -131,6 +133,23 @@
     </section>
 
   </main>
+
+  <!-- R8a: hidden until a Delete button is pressed. No display utility on it, so the hidden attribute works. -->
+  <div id="delete-dialog" hidden class="fixed inset-0 z-20 bg-slate-900/40 p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title"
+         class="mx-auto mt-24 w-full max-w-sm rounded-xl bg-white p-4 shadow-lg">
+      <h2 id="delete-dialog-title" data-text="deleteDialog.heading" class="text-base font-semibold"></h2>
+      <p id="delete-dialog-customer" class="mt-2 text-sm font-medium text-slate-700"></p>
+      <p data-text="deleteDialog.warning" class="mt-1 text-sm text-slate-500"></p>
+
+      <div class="mt-4 flex justify-end gap-2">
+        <button type="button" id="delete-cancel" data-text="deleteDialog.cancel"
+                class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"></button>
+        <button type="button" id="delete-confirm" data-text="deleteDialog.confirm"
+                class="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700"></button>
+      </div>
+    </div>
+  </div>
 
   <script src="content.js"></script>
   <script src="logic.js"></script>

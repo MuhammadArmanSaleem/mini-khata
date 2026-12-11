@@ -55,6 +55,8 @@ const CONTENT = {
     limit: "Limit",
     balance: "Balance",
     empty: "No customers yet.",
+    delete: "Delete",
+    deleted: "Customer deleted.",
   },
 
   history: {
@@ -66,6 +68,13 @@ const CONTENT = {
     amount: "Amount",
     udhaar: "Udhaar",
     payment: "Payment",
+  },
+
+  deleteDialog: {
+    heading: "Delete customer?",
+    warning: "This removes the customer and all their entries. It cannot be undone.",
+    cancel: "Cancel",
+    confirm: "Delete",
   },
 
   messages: {
